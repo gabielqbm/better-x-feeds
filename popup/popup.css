@@ -1,0 +1,110 @@
+:root {
+  --bg: #ffffff;
+  --fg: #0f1419;
+  --muted: #536471;
+  --line: #eff3f4;
+  --card: #f7f9f9;
+  --accent: #1d9bf0;
+  --ok: #00ba7c;
+  --warn: #c77700;
+  --bad: #f4212e;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #000000;
+    --fg: #e7e9ea;
+    --muted: #8b98a5;
+    --line: #2f3336;
+    --card: #16181c;
+  }
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { overflow-x: hidden; }
+body {
+  margin: 0;
+  width: 360px;
+  padding: 14px 16px 12px;
+  font: 14px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--fg);
+}
+h1 { font-size: 17px; margin: 0; }
+h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin: 14px 0 6px; }
+a { color: var(--accent); }
+.sub, .hint { color: var(--muted); font-size: 12.5px; margin: 2px 0 0; }
+
+header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+
+.status {
+  margin-top: 12px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: var(--card);
+  font-size: 12.5px;
+  color: var(--muted);
+}
+.status b { color: var(--fg); font-weight: 600; }
+.dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; vertical-align: 1px; background: var(--muted); }
+.dot.ok { background: var(--ok); }
+.dot.warn { background: var(--warn); }
+.dot.bad { background: var(--bad); }
+
+.topics { list-style: none; margin: 0; padding: 0; }
+.topics li {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 8px 0; border-bottom: 1px solid var(--line);
+}
+.topics li:last-child { border-bottom: 0; }
+.name { font-weight: 600; }
+.meta { display: block; color: var(--muted); font-size: 11.5px; font-weight: 400; }
+.badge {
+  display: inline-block; margin-left: 6px; padding: 0 6px; border-radius: 999px;
+  font-size: 11px; font-weight: 500; background: color-mix(in srgb, var(--accent) 15%, transparent); color: var(--accent);
+}
+
+.empty { padding: 4px 0; }
+.empty p { margin: 0 0 6px; }
+
+details { margin-top: 12px; border-top: 1px solid var(--line); padding-top: 8px; }
+summary { cursor: pointer; color: var(--muted); font-size: 13px; }
+.count { color: var(--muted); }
+
+.check { display: flex; gap: 8px; align-items: center; margin: 10px 0; font-size: 13px; }
+.add { display: flex; gap: 6px; margin: 8px 0; }
+.add input { min-width: 0; flex: 1; }
+.add #addId { flex: 1.6; }
+input:not([type]), input[inputmode] {
+  padding: 6px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--fg); font: inherit; font-size: 12.5px;
+}
+button {
+  padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg); color: var(--fg);
+  font: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer;
+}
+button:hover { background: var(--card); }
+.row-buttons { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 4px; }
+
+footer {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  margin-top: 12px; padding: 8px 10px; border-radius: 10px;
+  background: color-mix(in srgb, var(--accent) 12%, transparent); font-size: 12.5px;
+}
+footer button { background: var(--accent); border-color: var(--accent); color: #fff; white-space: nowrap; }
+footer button:hover { background: var(--accent); filter: brightness(1.1); }
+
+/* toggle switch */
+.switch { position: relative; display: inline-block; width: 40px; height: 22px; flex: none; cursor: pointer; }
+.switch input { position: absolute; z-index: 1; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.track {
+  position: absolute; inset: 0; border-radius: 999px; background: #8b98a5; transition: background .15s; pointer-events: none;
+}
+.track::after {
+  content: ""; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%;
+  background: #fff; transition: transform .15s;
+}
+.switch input:checked + .track { background: var(--accent); }
+.switch input:checked + .track::after { transform: translateX(18px); }
+.switch input:focus-visible + .track { outline: 2px solid var(--accent); outline-offset: 2px; }
+body.off .topics, body.off h2 { opacity: .5; }

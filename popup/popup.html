@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Permanent Snooze</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Permanent Snooze</h1>
+      <p class="sub">Topics stay out of your For You feed until you turn them back on.</p>
+    </div>
+    <label class="switch" title="Turn the extension on or off">
+      <input type="checkbox" id="enabled">
+      <span class="track"></span>
+    </label>
+  </header>
+
+  <section id="status" class="status" aria-live="polite"></section>
+
+  <section>
+    <h2>Always snooze</h2>
+    <ul id="topics" class="topics"></ul>
+    <div id="empty" class="empty" hidden>
+      <p><strong>No topics yet.</strong> Open <a href="https://x.com/home" target="_blank" rel="noopener">x.com</a>,
+        open X's own <em>Snooze topics</em> menu once, then come back here.</p>
+      <p class="hint">The extension reads the topic list from that menu. If you switch a topic on there,
+        it will also show up here, ready to keep for good.</p>
+    </div>
+  </section>
+
+  <details id="more" hidden>
+    <summary>More topics <span id="moreCount" class="count"></span></summary>
+    <p class="hint">Topics X offers as custom timelines. Snoozing these may or may not work: X does not say.</p>
+    <ul id="moreTopics" class="topics"></ul>
+  </details>
+
+  <details>
+    <summary>Advanced</summary>
+    <label class="check">
+      <input type="checkbox" id="applyToTopicTabs">
+      Also apply on pinned topic tabs, not just For You
+    </label>
+    <form id="addForm" class="add">
+      <input id="addId" inputmode="numeric" placeholder="Topic id, e.g. 1925952771733262336" aria-label="Topic id">
+      <input id="addName" placeholder="Name (optional)" aria-label="Name">
+      <button type="submit">Add</button>
+    </form>
+    <div class="row-buttons">
+      <button type="button" id="copyDiag">Copy diagnostics</button>
+      <button type="button" id="forget">Forget learned topics</button>
+    </div>
+  </details>
+
+  <footer id="reloadBar" hidden>
+    <span>Changes apply the next time the feed loads.</span>
+    <button type="button" id="reload">Reload X tabs</button>
+  </footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>
