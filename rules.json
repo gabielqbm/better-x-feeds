@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "feedOperations": [
+    "HomeTimeline"
+  ],
+  "feedOperationPattern": "^Home(?!Latest)[A-Za-z0-9_]*Timeline[A-Za-z0-9_]*$",
+  "followingOperations": [
+    "HomeLatestTimeline",
+    "HomeLatestTimelineQuery"
+  ],
+  "catalogOperations": [
+    "snoozeTopicsMenuQuery",
+    "pinnedTimelinesManagementSheetQuery"
+  ],
+  "topicVariable": "topicIds",
+  "negatePrefix": "-",
+  "topicTabVariable": "tag",
+  "defaultTopics": [],
+  "feedTimeoutMs": 20000,
+  "disabled": false,
+  "notice": null
+}

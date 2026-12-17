@@ -1,10 +1,24 @@
 {
   "manifest_version": 3,
   "name": "Better X Feeds",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Keep topics snoozed in X's For You feed for good, instead of for 24 hours.",
-  "permissions": ["storage"],
-  "host_permissions": ["https://x.com/*", "https://twitter.com/*"],
+  "permissions": [
+    "storage",
+    "alarms"
+  ],
+  "host_permissions": [
+    "https://x.com/*",
+    "https://twitter.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "scripts": [
+      "src/rules.js",
+      "src/messages.js",
+      "background.js"
+    ]
+  },
   "action": {
     "default_popup": "popup/popup.html",
     "default_title": "Better X Feeds",
@@ -23,14 +37,26 @@
   },
   "content_scripts": [
     {
-      "matches": ["https://x.com/*", "https://twitter.com/*"],
-      "js": ["src/page-hook.js"],
+      "matches": [
+        "https://x.com/*",
+        "https://twitter.com/*"
+      ],
+      "js": [
+        "src/page-hook.js"
+      ],
       "run_at": "document_start",
       "world": "MAIN"
     },
     {
-      "matches": ["https://x.com/*", "https://twitter.com/*"],
-      "js": ["src/bridge.js"],
+      "matches": [
+        "https://x.com/*",
+        "https://twitter.com/*"
+      ],
+      "js": [
+        "src/rules.js",
+        "src/messages.js",
+        "src/bridge.js"
+      ],
       "run_at": "document_start"
     }
   ],
