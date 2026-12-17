@@ -11,7 +11,7 @@ const crypto = require("crypto");
 const assert = require("assert/strict");
 
 const EXT = path.resolve(__dirname, "..");
-const SHOTS = process.env.SHOTS || path.join(os.tmpdir(), "permanent-snooze-shots");
+const SHOTS = process.env.SHOTS || path.join(os.tmpdir(), "better-x-feeds-shots");
 
 // Chromium derives an unpacked extension's id from its absolute path.
 function extensionId(dir) {
@@ -66,7 +66,7 @@ const PAGE = `<!doctype html><html><head><title>fake x</title></head><body>
 
 (async () => {
   fs.mkdirSync(SHOTS, { recursive: true });
-  const userDir = fs.mkdtempSync(path.join(os.tmpdir(), "ps-profile-"));
+  const userDir = fs.mkdtempSync(path.join(os.tmpdir(), "bxf-profile-"));
   const context = await chromium.launchPersistentContext(userDir, {
     headless: false,
     args: [`--disable-extensions-except=${EXT}`, `--load-extension=${EXT}`],

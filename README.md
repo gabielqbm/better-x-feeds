@@ -1,4 +1,4 @@
-# Permanent Snooze for X
+# Better X Feeds
 
 A browser extension that keeps topics such as Politics, Sports or Crypto out of
 X's **For You** feed for good. X's own *Snooze topics* menu only lasts 24 hours.

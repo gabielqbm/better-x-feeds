@@ -11,12 +11,12 @@
 // method and URL path only, so changing the variables does not break it.
 (() => {
   "use strict";
-  if (window.__permanentSnoozeInstalled) return;
-  window.__permanentSnoozeInstalled = true;
+  if (window.__betterXFeedsInstalled) return;
+  window.__betterXFeedsInstalled = true;
 
-  const FROM_PAGE = "permanent-snooze:page";
-  const FROM_BRIDGE = "permanent-snooze:bridge";
-  const CACHE_KEY = "permanent-snooze:config";
+  const FROM_PAGE = "better-x-feeds:page";
+  const FROM_BRIDGE = "better-x-feeds:bridge";
+  const CACHE_KEY = "better-x-feeds:config";
   const ID_RE = /^\d{5,25}$/;
 
   // ---------- configuration ----------
@@ -239,7 +239,7 @@
             }
           }
         } catch (err) {
-          console.warn("[Permanent Snooze] could not rewrite HomeTimeline", err);
+          console.warn("[Better X Feeds] could not rewrite HomeTimeline", err);
         }
       }
 
@@ -282,7 +282,7 @@
           url = out.url;
         }
       } catch (err) {
-        console.warn("[Permanent Snooze] could not rewrite HomeTimeline", err);
+        console.warn("[Better X Feeds] could not rewrite HomeTimeline", err);
       }
       return originalOpen.call(this, method, url, ...rest);
     };
@@ -295,7 +295,7 @@
           this.__psReport = out.report;
           body = out.body;
         } catch (err) {
-          console.warn("[Permanent Snooze] could not rewrite HomeTimeline", err);
+          console.warn("[Better X Feeds] could not rewrite HomeTimeline", err);
         }
       }
       if (op === "HomeTimeline" || CATALOG_OPS.has(op)) {

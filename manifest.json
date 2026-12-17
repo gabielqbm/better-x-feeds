@@ -1,13 +1,13 @@
 {
   "manifest_version": 3,
-  "name": "Permanent Snooze for X",
+  "name": "Better X Feeds",
   "version": "0.1.0",
   "description": "Keep topics snoozed in X's For You feed for good, instead of for 24 hours.",
   "permissions": ["storage"],
   "host_permissions": ["https://x.com/*", "https://twitter.com/*"],
   "action": {
     "default_popup": "popup/popup.html",
-    "default_title": "Permanent Snooze",
+    "default_title": "Better X Feeds",
     "default_icon": {
       "16": "icons/icon16.png",
       "32": "icons/icon32.png",
@@ -36,7 +36,7 @@
   ],
   "browser_specific_settings": {
     "gecko": {
-      "id": "permanent-snooze@extension",
+      "id": "better-x-feeds@extension",
       "strict_min_version": "128.0"
     }
   }

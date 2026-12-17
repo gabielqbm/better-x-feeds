@@ -5,9 +5,9 @@
 //                     last For You request (for the popup's status line)
 (() => {
   "use strict";
-  const FROM_PAGE = "permanent-snooze:page";
-  const FROM_BRIDGE = "permanent-snooze:bridge";
-  const CACHE_KEY = "permanent-snooze:config";
+  const FROM_PAGE = "better-x-feeds:page";
+  const FROM_BRIDGE = "better-x-feeds:bridge";
+  const CACHE_KEY = "better-x-feeds:config";
   const ID_RE = /^\d{5,25}$/;
 
   const SYNC_DEFAULTS = { enabled: true, snoozed: {}, applyToTopicTabs: false };
